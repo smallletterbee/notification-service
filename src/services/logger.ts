@@ -1,16 +1,22 @@
 import pino from 'pino';
 
-export const logger = pino({
-  level: process.env.LOG_LEVEL || 'info',
-  transport: {
-    target: 'pino-pretty',
-    options: {
-      colorize: true,
-      translateTime: 'SYS:standard',
-      ignore: 'pid,hostname',
-    },
-  },
-});
+const pinoConfig = process.env.NODE_ENV === 'development' 
+  ? {
+      level: process.env.LOG_LEVEL || 'info',
+      transport: {
+        target: 'pino-pretty',
+        options: {
+          colorize: true,
+          translateTime: 'SYS:standard',
+          ignore: 'pid,hostname',
+        },
+      },
+    }
+  : {
+      level: process.env.LOG_LEVEL || 'info',
+    };
+
+export const logger = pino(pinoConfig);
 
 export class Logger {
   private context: string;
